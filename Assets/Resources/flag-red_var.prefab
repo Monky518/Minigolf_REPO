@@ -570,9 +570,6 @@ MonoBehaviour:
   hp: 100
   healthBarWidth: 80
   speed: 5
-  bulletPower: 10
-  bulletSpeed: 6
-  bulletCooldown: 60
 --- !u!114 &3763391088478216988
 MonoBehaviour:
   m_ObjectHideFlags: 0

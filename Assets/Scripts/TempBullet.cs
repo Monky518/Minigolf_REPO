@@ -16,7 +16,7 @@ public class TempBullet : MonoBehaviourPunCallbacks
             transform.position += new Vector3(x, 0, z) * speed * Time.deltaTime;
 
         if (transform.position.x > bounds || transform.position.x < -bounds || transform.position.z > bounds || transform.position.z < -bounds)
-            PhotonNetwork.Destroy(this.gameObject);
+            DestroySelf();
     }
 
     public void SetBulletDirection(float x, float z, float speed)
@@ -32,5 +32,10 @@ public class TempBullet : MonoBehaviourPunCallbacks
         this.speed = speed;
 
         start = true;
+    }
+
+    public void DestroySelf()
+    {
+        PhotonNetwork.Destroy(gameObject);
     }
 }

@@ -19,10 +19,14 @@ public class TempPlayer : MonoBehaviourPunCallbacks
     [SerializeField] private float healthBarWidth = 80f;
     [SerializeField] private float speed = 5f;
 
-    [SerializeField] private float bulletPower = 10f;
-    [SerializeField] private float bulletSpeed = 6f;
-    [SerializeField] private float bulletCooldown = 60f;
+    private float bulletPower = 10f;
+    private float bulletSpeed = 6f;
+    private float bulletCooldown = 60f;
     private float bulletTimer = 0f;
+
+    private float shieldCooldown = 540f;
+    private float shieldYOffset = 0.5f;
+    private float shieldTimer = 0f;
 
     private float min;
     private float max;
@@ -125,9 +129,18 @@ public class TempPlayer : MonoBehaviourPunCallbacks
             }
         }
         else
-        {
             bulletTimer -= 1f;
+
+        if (shieldTimer <= 0f)
+        {
+            if (Input.GetKey(KeyCode.LeftControl))
+            {
+                shieldTimer = shieldCooldown;
+                tempGM.RpcInstantiateShield(tf, new Vector3(0, shieldYOffset, 0));
+            }
         }
+        else
+            shieldTimer -= 1f;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -149,12 +162,12 @@ public class TempPlayer : MonoBehaviourPunCallbacks
                     tempGM.photonView.RPC("RpcSendMessage", RpcTarget.All, $"{bulletPv.Owner.NickName} hit {pv.Owner.NickName}!");
 
                     if (hp <= 10 && hp > 0)
-                    tempGM.photonView.RPC("RpcSendMessage", RpcTarget.All, $"{pv.Owner.NickName} is low on health!");
+                        tempGM.photonView.RPC("RpcSendMessage", RpcTarget.All, $"{pv.Owner.NickName} is low on health!");
                     else if (hp <= 0)
                     {
                         PhotonNetwork.Destroy(this.gameObject);
                         tempGM.photonView.RPC("RpcSendMessage", RpcTarget.All, $"{pv.Owner.NickName} is dead!");
-                        tempGM.photonView.RPC("RpcPlayerDead", RpcTarget.All, pv.Owner);
+                        tempGM.photonView.RPC("RpcPlayerDead", RpcTarget.MasterClient, pv.Owner);
                     }
                 }
             }
