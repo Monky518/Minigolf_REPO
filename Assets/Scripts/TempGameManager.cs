@@ -143,8 +143,8 @@ public class TempGameManager : MonoBehaviourPunCallbacks
                 if (alivePlayerMap[alivePlayer])
                     alivePlayers.Add(alivePlayer);
 
-            if (alivePlayers.Count() == 1) { }
-            // StartCoroutine(LoadLevelForAll(alivePlayers[0].NickName, 5));
+            if (alivePlayers.Count() == 1)
+                StartCoroutine(LoadLevelForAll(alivePlayers[0].NickName, 5));
             else if (alivePlayers.Count() < 1)
                 StartCoroutine(LoadLevelForAll("Error: No One", 5));
         }
